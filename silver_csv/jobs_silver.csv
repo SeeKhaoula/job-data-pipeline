@@ -1,0 +1,20 @@
+job_id,job_title,company,location,salary,remote,posted_date,salary_category,posted_year,posted_month,remote_status
+1,Research Associate,Tazzy,Thị Trấn Quế,7986.45,False,2025-07-21,High,2025,7,On-Site
+2,Assistant Professor,Photolist,Koszęcin,7228.49,False,2026-01-10,High,2026,1,On-Site
+3,Software Test Engineer Ii,Twimm,Taouima,6361.03,True,2026-04-16,Medium,2026,4,Remote
+4,Human Resources Assistant Iii,Janyx,Kolokani,6013.44,True,2025-09-16,Medium,2025,9,Remote
+5,Senior Quality Engineer,Pixoboo,Emar,4359.31,False,2026-04-14,Low,2026,4,On-Site
+6,Account Coordinator,Yacero,Tiepu,4042.91,False,2025-07-10,Low,2025,7,On-Site
+7,Vp Accounting,Jabbertype,Huangjinjing,7769.85,False,2025-12-12,High,2025,12,On-Site
+8,Tax Accountant,Edgeify,Lebak Timur,3589.48,False,2025-12-21,Low,2025,12,On-Site
+9,Health Coach Iii,Babblestorm,La Cesira,5418.13,False,2026-04-24,Medium,2026,4,On-Site
+10,Account Executive,Mita,Askiz,4496.48,False,2025-09-14,Low,2025,9,On-Site
+11,Computer Systems Analyst I,Photojam,Kure,5943.58,False,2025-05-25,Medium,2025,5,On-Site
+13,Cost Accountant,Myworks,Karangan,6413.26,False,2026-03-21,Medium,2026,3,On-Site
+14,Programmer Iv,Linklinks,Černilov,6572.75,False,2025-07-08,Medium,2025,7,On-Site
+15,Dental Hygienist,Vimbo,Cishangang,9461.95,False,2025-08-25,High,2025,8,On-Site
+16,Research Assistant Iii,Aimbu,Załuski,5706.89,False,2025-10-04,Medium,2025,10,On-Site
+17,Technical Writer,Centizu,Qaffīn,4987.0,True,2025-11-09,Low,2025,11,Remote
+18,Programmer Iv,Meevee,Frösön,5595.68,False,2026-04-23,Medium,2026,4,On-Site
+19,Vp Product Management,Brainsphere,Sada,4888.01,True,2025-09-28,Low,2025,9,Remote
+20,Account Executive,Oyonder,Duanshen,4447.23,True,2025-10-02,Low,2025,10,Remote

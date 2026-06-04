@@ -1,129 +1,183 @@
 # Job Data Pipeline Project
 
-## 1. Project Overview
+## Project Overview
 
-This project is a simple data engineering pipeline built with Python.
+This project is a simple end-to-end data engineering pipeline built with Python and Pandas.
 
-The pipeline reads raw job data from a CSV file, applies bronze-level transformations, saves cleaned data, logs pipeline activity, and runs automated tests.
+The pipeline reads raw job market data from CSV files, processes it through multiple data layers (Bronze, Silver, and Gold), tracks processed files, generates analytical datasets, logs pipeline activity, and validates transformations using automated tests.
 
-The main goal of this project is to practice:
-
-* Project architecture
-* Modular programming
-* Data transformation
-* Logging systems
-* Scheduling pipelines
-* Automated testing
+The main objective of this project is to practice core data engineering concepts such as data transformation, pipeline design, testing, logging, and project organization.
 
 ---
 
-## 2. Technologies Used
+## Technologies Used
 
-* Python
-* Pandas
-* Pytest
-* Schedule
-
----
-
-## 3. Project Architecture
-
-Raw CSV Data → Fetch Layer → Bronze Transformation → Clean CSV Output
+- Python
+- Pandas
+- Pytest
+- Schedule
+- Git
 
 ---
 
-## 4. Folder Structure
+## Project Architecture
+
+```text
+Raw CSV Data
+      ↓
+Fetch Layer
+      ↓
+Bronze Layer
+      ↓
+Silver Layer
+      ↓
+Gold Layer
+      ↓
+Analytics Outputs
+```
+
+---
+
+## Folder Structure
 
 ```text
 job_pipeline_project/
 
 │
+├── raw_csv/
+│
 ├── clean_csv/
+│
+├── silver_csv/
+│
+├── gold_csv/
+│
+├── metadata/
+│   └── processed_files.txt
+│
+├── logs/
+│
 ├── config/
 │   └── paths.py
 │
 ├── fetch_data/
 │   └── mockaroo_fetcher.py
 │
-├── logs/
+├── transform/
+│   ├── bronze_transform.py
+│   ├── silver_transform.py
+│   └── gold_transform.py
 │
-├── raw_csv/
+├── utils/
+│   └── registry_utils.py
 │
 ├── tests/
 │   ├── test_fetcher.py
-│   └── test_transform.py
+│   ├── test_transform.py
+│   ├── test_silver.py
+│   └── test_gold.py
 │
-├── transform/
-│   └── bronze_transform.py
-│
-├── .gitignore
 ├── logger.py
 ├── main.py
 ├── scheduler.py
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
-## 5. Pipeline Workflow
+## Pipeline Workflow
 
-### Step 1 — Fetch Raw Data
+### Step 1 – Fetch Raw Data
 
-The pipeline reads raw CSV data from the `raw_csv` folder.
+The pipeline loads raw job data from a CSV file located in the `raw_csv` directory.
 
-### Step 2 — Bronze Transformation
+---
 
-The transformation layer:
+### Step 2 – Bronze Layer
 
-* Removes rows with missing salary values
-* Cleans job titles
-* Converts dates into datetime format
+The Bronze layer performs basic cleaning operations:
 
-### Step 3 — Save Clean Data
+- Remove records with missing salary values
+- Normalize job titles
+- Convert date columns to datetime format
 
-The cleaned dataset is saved into the `clean_csv` folder.
+The cleaned dataset is saved into the `clean_csv` directory.
 
-### Step 4 — Logging
+---
 
-Pipeline execution logs are saved inside:
+### Step 3 – Silver Layer
+
+The Silver layer prepares data for analysis by applying additional business transformations:
+
+- Remove duplicate records
+- Create salary categories (Low, Medium, High)
+- Extract posting year
+- Extract posting month
+- Create a readable remote work status field
+
+The processed dataset is saved into the `silver_csv` directory.
+
+---
+
+### Step 4 – Gold Layer
+
+The Gold layer generates analytical datasets:
+
+#### Jobs by Month
+
+Shows the number of job postings for each month.
+
+#### Remote vs On-Site Jobs
+
+Compares remote jobs with on-site jobs.
+
+#### Average Salary by Job Title
+
+Calculates the average salary for each job title.
+
+The generated datasets are stored inside the `gold_csv` directory.
+
+---
+
+### Step 5 – Registry System
+
+The project includes a simple registry mechanism that tracks already processed files.
+
+This prevents the pipeline from processing the same file multiple times unnecessarily.
+
+Processed files are stored in:
+
+```text
+metadata/processed_files.txt
+```
+
+---
+
+### Step 6 – Logging
+
+Pipeline execution events are recorded in:
 
 ```text
 logs/pipeline.log
 ```
 
-### Step 5 — Automated Tests
-
-Pytest is used to verify:
-
-* Data loading
-* Data transformation
-* Null value handling
+This makes it easier to monitor pipeline execution and troubleshoot issues.
 
 ---
 
-## 6. How To Run The Project
+### Step 7 – Automated Testing
 
-### Install dependencies
+Pytest is used to validate different parts of the pipeline.
 
-```bash
-pip install pandas
-pip install pytest
-pip install schedule
-```
+Current tests cover:
 
-### Run the pipeline
+- Data loading
+- Bronze transformations
+- Silver transformations
+- Gold transformations
 
-```bash
-python main.py
-```
-
-### Run scheduler
-
-```bash
-python scheduler.py
-```
-
-### Run tests
+Run all tests with:
 
 ```bash
 python -m pytest
@@ -131,25 +185,72 @@ python -m pytest
 
 ---
 
-## 7. Features
+## How to Run the Project
 
-* Modular project structure
-* Config-based paths
-* Bronze data transformation
-* Logging system
-* Scheduler automation
-* Automated testing
+### Install Dependencies
+
+```bash
+pip install pandas
+pip install pytest
+pip install schedule
+```
+
+### Run the Pipeline
+
+```bash
+python main.py
+```
+
+### Run the Scheduler
+
+```bash
+python scheduler.py
+```
+
+### Run Tests
+
+```bash
+python -m pytest
+```
 
 ---
 
-## 8. Future Improvements
+## Features
 
-Possible future improvements:
+- Multi-layer data architecture (Bronze, Silver, Gold)
+- Modular project structure
+- Configuration-based path management
+- Registry system for processed files
+- Logging system
+- Automated testing
+- Analytical dataset generation
+- Easy-to-extend architecture
 
-* API integration
-* PostgreSQL database
-* Docker support
-* Kafka streaming
-* Airflow orchestration
-* Silver and Gold layers
-* Dashboard visualization
+---
+
+## Future Improvements
+
+Potential future enhancements include:
+
+- PostgreSQL integration
+- Docker containerization
+- Apache Kafka integration
+- Apache Airflow orchestration
+- Streamlit dashboard
+- Cloud deployment
+- Data quality monitoring
+- Real-time data ingestion
+
+---
+
+## Learning Goals
+
+This project was created to practice and understand:
+
+- Data pipeline architecture
+- ETL concepts
+- Data transformation techniques
+- Project organization
+- Logging and monitoring
+- Automated testing
+- Software engineering best practices in data projects

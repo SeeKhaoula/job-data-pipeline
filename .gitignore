@@ -8,9 +8,6 @@ __pycache__/
 logs/
 
 
-# Clean processed data
-clean_csv/
-
 
 # Virtual environment
 venv/
